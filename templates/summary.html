@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content%}
+
+
+
+<section>
+    <div class="flex items-center select-none w-full h-[600px] bg-white flex-col md:flex-row">
+      <div class="max-w-xl text-left text-gray-900 font-serif ml-10 px-4 md:ml-10">
+        <h1 class="font-family:monospace text-3xl sm:text-4xl font-bold mb-6 overflow-hidden whitespace-nowrap" style="min-height: 3rem;">
+          Your Budget Summary</h1>        
+        <div class="mb-6"> 
+          <a href="{{ url_for('create_budget') }}"  class="text-xl sm:text-2xl"> {{ description }} 
+          <div class="default_button"><span>If you haven't, make budget here</span>
+          </div>
+        </a>
+        </div>
+
+      </div>
+      <div class="flex items-center justify-center w-full h-full mt-6 lg:mt-0">
+        <img src="/static/images/budget_summary.png" alt="freedom" class="w-3/4 sm:w-1/2 h-auto rounded-lg shadow-2xl">
+      </div>
+    </div>
+  </section>
+
+
+  <section class="bg-gray-100 h-auto py-10">
+    <div class="mas-w-2xl mx-auto px-6">
+      <form method="POST" class="mb-6">
+        <label for="budget_plan_id" class="block mb-2 text-lg font-semibold">Choose Your Budget:</label>
+        <select name="budget_plan_id" id="budget_plan_id" class="w-full p-3 border border-gray-300 rounded-lg shadow">
+          {% for plan in budget_plan %}
+          <option value="{{ plan['budget_plan_id'] }}" {% if selected_budget_id == plan['budget_plan_id']|string %}selected{% endif %}>
+            {{ plan['budget_plan_name'] }}
+          </option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="relative rounded-md mt-3 px-5 py-2.5 w-32 overflow-hidden group bg-purple-600 relative hover:bg-gradient-to-r hover:from-purple-500 hover:to-purple-400 text-white hover:ring-2 hover:ring-offset-2 hover:ring-purple-400 transition-all ease-out duration-300">
+      <span class="absolute right-0 w-8 h-32 -mt-12 transition-all duration-1000 transform translate-x-12 bg-white opacity-10 rotate-12 group-hover:-translate-x-40 ease"></span>
+      <span>Select</span></button>
+      </form>
+    </div>
+    </section>
+    <div class="mt-2 flex justify-end">
+<!-- Button inspiration from devodojo/tailwindcss/buttons -->
+  
+  
+
+
+          
+
+        <div class="w-full flex items-start justify-center m-10 px-4">
+          <p class="text-xl sm:text-2xl font-serif font-extrabold mr-6 mt-10">Your Budget Trends</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 p-5 gap-x-6 gap-y-6">
+            <div class="bg-white p-6 rounded-lg shadow-lg relative">
+              <h3 class="text-lg sm:text-xl font-semibold mb-4">Total Spent</h3>
+              <ul>
+                {% for budget_name, amount in total_money_spent.items() %}
+                <li>{{ budget_name }}: ${{ "%.2f"|format(amount) }}</li>
+                {% endfor %}
+              </ul>
+              </div>
+            <div class="bg-white p-6 rounded-lg shadow-md relative">
+              <h3 class="text-lg sm:text-xl font-semibold mb-4">Spending By Category</h3>
+              <ul>{% for (cat_id, cat_name, budget_name), amount in cat_spending.items() %}
+              <li>{{ cat_name }} ({{ budget_name }}): ${{ "%.2f"|format(amount) }}</li>
+              {% endfor %}
+              </ul> 
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md relative">
+              <h3 class="text-lg sm:text-xl font-semibold mb-4">Top Spending Days</h3>
+              <ul>
+                {% for date, amount in by_date_spend_dict.items() %}
+                  <li>{{ date }}: ${{ "%.2f"|format(amount) }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+      </section>
+
+
+
+
+
+
+
+{% endblock %}

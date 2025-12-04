@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Register</title>
+  <link rel="icon" href="/static/images/budget_app.ico" type="image/x-icon" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-green-600 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white p-7 rounded-xl shadow-2xl w-full max-w-md space-y-6">
+    <h2 class="text-2xl font-bold text-center text-green-700">Register Today!</h2>
+    <h3 class="text-center text-md font-medium text-gray-700">We need a little info from you first!</h3>
+
+    <form method="POST" class="space-y-4">
+      {{ form.hidden_tag() }}
+
+      <div>
+        <label class="block font-semibold text-black mb-1">{{ form.username.label }}</label>
+        {{ form.username(class="w-full p-2 border-2 border-gray-500 rounded-md focus:outline-none focus:ring-4 focus:ring-green-400") }}
+      </div>
+
+      <div>
+        <label class="block font-semibold text-black mb-1">{{ form.password.label }}</label>
+        {{ form.password(class="w-full p-2 border-2 border-gray-500 rounded-md focus:outline-none focus:ring-4 focus:ring-green-400") }}
+      </div>
+
+      <div>
+        <label class="block font-semibold text-black mb-1">{{ form.age.label }}</label>
+        {{ form.age(class="w-full p-2 border-2 border-gray-500 rounded-md focus:outline-none focus:ring-4 focus:ring-green-400") }}
+      </div>
+
+      <div>
+        <label class="block font-semibold text-black mb-1">{{ form.employed.label }}</label>
+        {{ form.employed(class="mr-2 align-middle") }}
+      </div>
+
+      <div>
+        <label class="block font-semibold text-black mb-1">{{ form.first_name.label }}</label>
+        {{ form.first_name(class="w-full p-2 border-2 border-gray-500 rounded-md focus:outline-none focus:ring-4 focus:ring-green-400") }}
+      </div>
+
+      <div>
+        <label class="block font-semibold text-black mb-1">{{ form.last_name.label }}</label>
+        {{ form.last_name(class="w-full p-2 border-2 border-gray-500 rounded-md focus:outline-none focus:ring-4 focus:ring-green-400") }}
+      </div>
+
+      <div>
+        <label class="block font-semibold text-black mb-1">{{ form.phone_num.label }}</label>
+        {{ form.phone_num(class="w-full p-2 border-2 border-gray-500 rounded-md focus:outline-none focus:ring-4 focus:ring-green-400") }}
+      </div>
+
+      <div class="pt-2">
+        {{ form.submit(class="w-full bg-green-600 text-white py-2 rounded-md hover:bg-green-700 transition-colors") }}
+      </div>
+    </form>
+
+    <p class="text-center text-sm">
+      Already have a login?
+      <a href="{{ url_for('login') }}" class="text-green-700 font-medium hover:underline">Login here</a>.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="mt-4 space-y-2">
+          {% for category, message in messages %}
+            <p class="text-sm text-{{ 'red' if category == 'error' else 'green' }}-600 font-medium">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+  </div>
+
+</body>
+</html>

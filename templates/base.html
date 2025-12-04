@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" href="/static/images/budget_app.ico" type="image/x-icon">
+    
+    <title>{% block title%}
+        {% endblock %}
+    </title>
+    <!-- Tailwind CSS CDN allows using utility-first CSS classes directly
+      without local setup. Ideal for prototyping. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body> <!--Add select none to body when finished-->
+
+    <nav class="flex flex-col md:flex-row items-center justify-between bg-gradient-to-r from-green-400 to-green-600 p-4 md:p-6">
+        
+        
+        <div class="flex items-center space-x-8 mb-4 md:mb-0">
+            <img src="/static/images/budget_app.ico" alt="Budget logo" class="h-10 w-10">
+            <a href="{{ url_for('homePage') }}" class="text-white text-xl sm:text-xl md:text-md font-medium transition-all duration-200 hover:text-amber-300 hover:translate-y-[-2px]">Home</a>
+        </div>
+        
+        <div class="flex flex-wrap justify-center gap-5 sm:gap-6">
+            <a href="{{ url_for('create_budget')}}" class="text-white text-xl sm:text-md md:text-md font-medium transition-all duration-200 hover:text-amber-300 hover:translate-y-[-2px]">
+                Budget
+            </a>
+            <a href="{{ url_for('resources')}}" class="text-white text-xl sm:text-md md:text-md font-medium transition-all duration-200 hover:text-amber-300 hover:translate-y-[-2px]">
+                Resources
+            </a>
+            <a href="{{ url_for('summary')}}" class="text-white text-xl sm:text-md md:text-md font-medium transition-all duration-200 hover:text-amber-300 hover:translate-y-[-2px]">
+                Summary
+            </a>
+            <a href="{{ url_for('logout')}}" class="text-white text-xl sm:text-md md:text-md font-medium transition-all duration-200 hover:text-amber-300 hover:translate-y-[-2px]">
+                Log Out
+            </a>
+        </div>
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+
+    <!-- Content goes here -->
+    <footer>
+        <div class="bg-gray-700 text-white py-4">
+            <div class="container mx-auto flex items-center justify-between px-4">
+                <!-- Left: Text -->
+                <p>© 2025 MyBudget. All rights reserved.</p>
+
+                <!-- Right: GitHub and LinkedIn Logos -->
+                <div class="flex space-x-4">
+                    <a href="https://github.com/luke-brous" target="_blank">
+                        <img src="/static/images/github.png" alt="GitHub Logo" class="w-9 h-9 hover:scale-110 transition-transform duration-300 delay-100">
+                    </a>
+                    <a href="https://www.linkedin.com/in/luke-broussard-836995342" target="_blank">
+                        <img src="/static/images/linkedin.png" alt="LinkedIn Logo" class="w-9 h-9 hover:scale-110 transition-transform duration-300 delay-100">
+                    </a>
+                    <div class="flex justify-center items-center text-white ">
+                        |
+                    </div>
+                    
+                    <a href="https://github.com/radcliffeburt" target="_blank">
+                        <img src="/static/images/github.png" alt="Github Logo" class="w-9 h-9 hover:scale-110 transition-transform duration-300 delay-100">
+                    </a>
+                    <a href="https://www.linkedin.com/in/radcliffe-burt-b3289526a" target="_blank">
+                        <img src="/static/images/linkedin.png" alt="LinkedIn Logo" class="w-9 h-9 hover:scale-110 transition-transform duration-300 delay-100">
+                        
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

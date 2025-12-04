@@ -1,0 +1,123 @@
+Luke + Rad 
+Apr. 24, 2025
+SQL Table Design
+
+a)
+
+# Create the database for the project in ADM 
+
+CREATE DATABASE budget;
+use budget;
+
+# Create each table
+
+1. 
+create table user (
+    user_id INT AUTO_INCREMENT primary key,
+    age int NOT NULL,
+    employed boolean,
+    first_name varchar(50) NOT NULL,
+    last_name varchar(50),
+    phone_number varchar(25) NOT NULL
+);
+
+2. 
+create table category (
+    category_id int AUTO_INCREMENT primary key,
+    category_name varchar(100) NOT NULL,
+    category_group varchar(50) DEFAULT 'General'
+);
+
+3. 
+create table expenses (
+    expense_id INT auto_increment primary key,
+    user_id INT,
+    category_id INT,
+    amount DECIMAL(10, 2) NOT NULL,
+    date_of_expense DATE NOT NULL,
+    description TEXT,
+    FOREIGN KEY (user_id) references user(user_id),
+    FOREIGN KEY (category_id) references category(category_id)
+);
+
+4. 
+create table budget_plan (
+    budget_plan_id INT AUTO_INCREMENT PRIMARY KEY,
+    budget_plan_name varchar(100) NOT NULL,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL
+);
+
+5. 
+create table budget_allocation (
+    allocation_id INT auto_increment primary key,
+    budget_plan_id INT,
+    user_id INT,
+    category_id INT,
+    allocated_amount DECIMAL(15, 2) NOT NULL,
+    FOREIGN KEY (budget_plan_id) references Budget_Plan(budget_plan_id),
+    FOREIGN KEY (user_id) references user(user_id),
+    FOREIGN KEY (category_id) references category(category_id)
+);
+
+b)
+
+# SQL insertions (test data)
+
+1.
+insert into user (age, employed, first_name, last_name, phone_number) VALUES
+(22, TRUE, 'Jane', 'Doe', '203-555-1020'),
+(39, FALSE, 'John', 'Brown', '802-555-3344'),
+(60, TRUE, 'Luke', 'Robert', '731-555-7788');
+
+2. 
+insert into category (category_name, category_group) VALUES
+('Food', 'Essential'),
+('Transportation', 'Essential'),
+('Education', 'Investment'),
+('Shopping', 'Discretionary'),
+('Entertainment', 'Discretionary'),
+('Healthcare', 'Essential');
+
+3. 
+insert into budget_plan (budget_plan_name, start_date, end_date) VALUES
+('April 2025 Spending', '2025-04-01', '2025-04-30'),
+('#1 Budget', '2025-05-01', '2025-05-31');
+
+4. 
+insert into expenses (user_id, category_id, amount, date_of_expense, description) VALUES
+(1, 1, 52.75, '2025-04-03', 'Groceries'),
+(1, 2, 9.50, '2025-04-04', 'Bus ticket'),
+(2, 4, 120.00, '2025-04-06', 'Clothing purchase'),
+(2, 5, 88.00, '2025-04-08', 'Concert ticket'),
+(3, 3, 250.00, '2025-04-10', 'Online course'),
+(3, 6, 45.00, '2025-04-11', 'Doctor visit'),
+(1, 3, 15.99, '2025-04-12', 'Monthly subscription service'),
+(2, 1, 67.30, '2025-04-13', 'Grocery store run'),
+(3, 2, 3.00, '2025-04-13', 'One-way bus ticket'),
+(1, 4, 89.99, '2025-04-14', 'Shoes'),
+(2, 6, 120.00, '2025-04-15', 'Teeth cleaning'),
+(3, 5, 60.00, '2025-04-15', 'Movie night'),
+(1, 5, 4.00, '2025-04-16', 'Movie rental'),
+(2, 3, 100.00, '2025-04-17', 'E-learning platform'),
+(3, 1, 45.25, '2025-04-18', 'Grocery shopping'),
+(2, 2, 18.00, '2025-04-19', 'Weekly transit card'),
+(1, 6, 85.00, '2025-04-19', 'Chiropractor'),
+(3, 4, 95.00, '2025-04-20', 'Spring wardrobe update'),
+(1, 2, 6.00, '2025-04-21', 'Metro ride'),
+(2, 1, 58.60, '2025-04-22', 'Bulk grocery purchase');
+
+5. 
+insert into budget_allocation (budget_plan_id, user_id, category_id, allocated_amount) VALUES
+(1, 1, 1, 300.00),
+(1, 1, 2, 100.00), 
+(1, 1, 3, 80.00),  
+(1, 2, 1, 250.00), 
+(1, 2, 4, 150.00), 
+(1, 2, 5, 100.00), 
+(2, 3, 1, 275.00), 
+(2, 3, 2, 90.00),  
+(2, 3, 6, 120.00), 
+(2, 3, 3, 110.00); 
+
+

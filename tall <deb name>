@@ -1,0 +1,20 @@
+[1mdiff --git a/budget.py b/budget.py[m
+[1mindex c1e9798..a2aad48 100644[m
+[1m--- a/budget.py[m
+[1m+++ b/budget.py[m
+[36m@@ -390,14 +390,7 @@[m [mdef summary():[m
+         JOIN budget_plan ON expenses.budget_plan_id = budget_plan.budget_plan_id[m
+         GROUP BY expenses.user_id, budget_plan.budget_plan_name;""", (selected_budget_id, user_id))   [m
+     [m
+[31m-        total_spent = cur.fetchall()[m
+[31m-        for row in total_spent: [m
+[31m-            budget_name = row['budget_plan_name'][m
+[31m-            user_id = row['user_id'][m
+[31m-            tot_spent = row['total_spent'][m
+[31m-[m
+[31m-        cur.execute("""SELECT expenses.category_id, budget_plan.budget_plan_name, sum(expenses.amount) as total_spent[m
+[31m-                    from expenses join budget_plan on expenses.budget_plan_id = budget_plan.budget_plan_id [m
+[32m+[m[32m        total_spent = cur.fetchall()budget_plan.budget_plan_id[m[41m [m
+                     where expenses.user_id = %s group by expenses.category_id, budget_plan.budget_plan_name;""",(selected_budget_id, user_id))[m
+         total_spent_per_cat = cur.fetchall()[m
+ [m

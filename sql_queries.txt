@@ -1,0 +1,46 @@
+Luke + Rad
+Apr. 24, 2025
+SQL queries
+
+#------------------------------------------------------------------------------------
+#  1) List all money spent on groceries for the first three weeks of each month.
+#------------------------------------------------------------------------------------
+select user_id, amount, date_of_expense, description
+from expenses
+inner join category on expenses.category_id = category.category_id
+where category.category_name = 'Food'
+  and day(date_of_expense) <= 21
+order by date_of_expense;
+
+
+#------------------------------------------------------------------------------------
+#  2) In percentages, which categories had the most money spent in total?
+#------------------------------------------------------------------------------------
+select category.category_name,
+       round(sum(expenses.amount) / (select sum(amount) from expenses) * 100, 2) as percentage_spent
+from expenses
+inner join category on category.category_id = category.category_id
+group by category.category_name
+order by percentage_spent desc;
+
+
+#------------------------------------------------------------------------------------
+#  3) How much of your monthly budget was used for essential vs non-essential items in march?
+#------------------------------------------------------------------------------------
+select category.category_group,
+       round(sum(expenses.amount), 2) as total_spent
+from expenses
+inner join category on expenses.category_id = category.category_id
+where month(expenses.date_of_expense) = 3
+group by category.category_group;
+
+
+#------------------------------------------------------------------------------------
+#  4) Which categories had the most spending on food/groceries vs clothing?
+#------------------------------------------------------------------------------------
+select category.category_name, sum(expenses.amount) as total_spent
+from expenses
+inner join category on expenses.category_id = category.category_id
+where category.category_name in ('Food', 'Shopping')
+group by category.category_name
+order by total_spent desc;

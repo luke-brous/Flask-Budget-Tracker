@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+venv/
+.DS_Store
+.vscode/
+
+# SECURITY: Ignore the file containing the actual passwords
+.env
+
+# Do NOT ignore app.py anymore! We want to save the code now that it is safe.
+# (Remove app.py from this list if it was there)
